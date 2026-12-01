@@ -4,17 +4,23 @@
  */
 package form;
 
+import javax.swing.JOptionPane;
+import thread.ServerThread;
+
 /**
  *
  * @author User
  */
 public class FrmServer extends javax.swing.JFrame {
-
+    private ServerThread serverThread;
     /**
      * Creates new form FrmServer
      */
     public FrmServer() {
         initComponents();
+        setTitle("Server – Praćenje statistike utakmica");
+        setLocationRelativeTo(null);
+        btnZaustavi.setEnabled(false);
     }
 
     /**
@@ -26,23 +32,85 @@ public class FrmServer extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnPokreni = new javax.swing.JButton();
+        btnZaustavi = new javax.swing.JButton();
+        lblStatus = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        btnPokreni.setText("Pokreni");
+        btnPokreni.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPokreniActionPerformed(evt);
+            }
+        });
+
+        btnZaustavi.setText("Zaustavi");
+        btnZaustavi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnZaustaviActionPerformed(evt);
+            }
+        });
+
+        lblStatus.setText("jLabel1");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnZaustavi)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnPokreni)
+                .addGap(39, 39, 39))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(163, 163, 163)
+                .addComponent(lblStatus)
+                .addContainerGap(200, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(125, Short.MAX_VALUE)
+                .addComponent(lblStatus)
+                .addGap(109, 109, 109)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnPokreni)
+                    .addComponent(btnZaustavi))
+                .addGap(27, 27, 27))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnPokreniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPokreniActionPerformed
+        try {
+            serverThread = new ServerThread();
+            serverThread.start();
+            lblStatus.setText("Server je pokrenut");
+            btnPokreni.setEnabled(false);
+            btnZaustavi.setEnabled(true);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Server ne može da se pokrene: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnPokreniActionPerformed
+
+    private void btnZaustaviActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnZaustaviActionPerformed
+        try {
+            serverThread.zaustavi();
+            lblStatus.setText("Server je zaustavljen");
+            btnPokreni.setEnabled(true);
+            btnZaustavi.setEnabled(false);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Greška pri zaustavljanju: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnZaustaviActionPerformed
+
    
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnPokreni;
+    private javax.swing.JButton btnZaustavi;
+    private javax.swing.JLabel lblStatus;
     // End of variables declaration//GEN-END:variables
 }

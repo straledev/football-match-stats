@@ -12,10 +12,10 @@ import java.net.Socket;
  *
  * @author User
  */
-public class Reciever {
+public class Receiver {
     private final ObjectInputStream in;
 
-    public Reciever(Socket socket) throws IOException {
+    public Receiver(Socket socket) throws IOException {
         in = new ObjectInputStream(socket.getInputStream());
     }
     

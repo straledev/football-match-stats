@@ -9,5 +9,5 @@ package communication;
  * @author User
  */
 public enum ResponseStatus {
-    SUCESS, ERROR
+    SUCCESS, ERROR
 }
