@@ -29,7 +29,9 @@ public class SOKreirajStatisticar extends AbstractSO {
         if (!s.getEmail().contains("@")) {
             throw new Exception("Email nije u ispravnom formatu.");
         }
-        List<AbstractDomainObject> postojeci = broker.getByCondition(new Statisticar(),
+
+        //provera da li postoji vec
+        List<AbstractDomainObject> postojeci = broker.getByCondition(s,
                 "korisnickoIme = '" + s.getKorisnickoIme() + "'");
         if (!postojeci.isEmpty()) {
             throw new Exception("Statističar sa korisničkim imenom "
