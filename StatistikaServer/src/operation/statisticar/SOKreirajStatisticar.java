@@ -4,10 +4,48 @@
  */
 package operation.statisticar;
 
+import domain.AbstractDomainObject;
+import domain.Statisticar;
+import java.util.List;
+import operation.AbstractSO;
+
 /**
  *
  * @author User
  */
-public class SOKreirajStatisticar {
+public class SOKreirajStatisticar extends AbstractSO {
+
+    @Override
+    protected void precondition(Object param) throws Exception {
+        if (!(param instanceof Statisticar)) {
+            throw new Exception("Sistem ne može da kreira statističara.");
+        }
+        Statisticar s = (Statisticar) param;
+        
+        if (prazno(s.getIme()) || prazno(s.getPrezime()) || prazno(s.getKorisnickoIme())
+                || prazno(s.getSifra()) || prazno(s.getEmail())) {
+            throw new Exception("Sva polja moraju biti popunjena.");
+        }
+        if (!s.getEmail().contains("@")) {
+            throw new Exception("Email nije u ispravnom formatu.");
+        }
+        List<AbstractDomainObject> postojeci = broker.getByCondition(new Statisticar(),
+                "korisnickoIme = '" + s.getKorisnickoIme() + "'");
+        if (!postojeci.isEmpty()) {
+            throw new Exception("Statističar sa korisničkim imenom "
+                    + s.getKorisnickoIme() + " već postoji.");
+        }
+    }
+
+    @Override
+    protected void executeOperation(Object param) throws Exception {
+        Statisticar s = (Statisticar) param;
+        broker.insert(s);
+        result = s;
+    }
+    
+    private boolean prazno(String tekst) {
+        return tekst == null || tekst.isBlank();
+    }
     
 }

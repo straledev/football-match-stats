@@ -14,7 +14,7 @@ public class Response implements Serializable {
     //Ono sto server vraca(rezultat ako je operacija uspela ili gresku ako nije uspela
     private Object result;
     private Exception exception;
-    private ResponseStatus status; //SUCESS, ERROR
+    private ResponseStatus status;
 
     public Response() {
     }
@@ -22,6 +22,14 @@ public class Response implements Serializable {
     public Response(Object result, Exception exception, ResponseStatus status) {
         this.result = result;
         this.exception = exception;
+        this.status = status;
+    }
+
+    public ResponseStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(ResponseStatus status) {
         this.status = status;
     }
 
@@ -40,12 +48,6 @@ public class Response implements Serializable {
     public void setException(Exception exception) {
         this.exception = exception;
     }
-
-    public ResponseStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(ResponseStatus status) {
-        this.status = status;
-    }
+    
+    
 }

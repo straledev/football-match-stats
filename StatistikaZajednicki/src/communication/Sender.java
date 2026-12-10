@@ -16,14 +16,14 @@ public class Sender {
     //Salje objekat kroz soket, receiver ga prima. Obe klase imaju Socket u konstruktoru.
     
     private final ObjectOutputStream out;
-    
+
     public Sender(Socket socket) throws IOException {
         out = new ObjectOutputStream(socket.getOutputStream());
-        out.flush(); //odmah salje sve sto ceka u baferu, umesto da se ceka da se bafer napuni
+        out.flush(); //odmah salje
     }
     
-    public void send(Object obj) throws IOException {
-        out.writeObject(obj);
+    public void send(Object object) throws IOException {
+        out.writeObject(object);
         out.flush();
         out.reset();
     }

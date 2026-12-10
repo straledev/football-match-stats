@@ -5,6 +5,7 @@
 package controller;
 
 import domain.Statisticar;
+import operation.statisticar.SOKreirajStatisticar;
 import operation.statisticar.SOPrijaviStatisticar;
 /**
  *
@@ -25,6 +26,12 @@ public class ServerController {
     
     public Statisticar prijavi(Statisticar statisticar) throws Exception {
         SOPrijaviStatisticar so = new SOPrijaviStatisticar();
+        so.execute(statisticar);
+        return (Statisticar) so.getResult();
+    }
+    
+    public Statisticar kreirajStatisticar(Statisticar statisticar) throws Exception {
+        SOKreirajStatisticar so = new SOKreirajStatisticar();
         so.execute(statisticar);
         return (Statisticar) so.getResult();
     }
