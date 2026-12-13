@@ -21,6 +21,7 @@ public class Statisticar implements AbstractDomainObject {
     private String korisnickoIme;
     private String sifra;
     private String email;
+    private List<StatisticarKvalif> kvalifikacije = new ArrayList<>();
 
     public Statisticar() {
     }
@@ -88,6 +89,14 @@ public class Statisticar implements AbstractDomainObject {
 
     public void setSifra(String sifra) {
         this.sifra = sifra;
+    }
+    
+    public List<StatisticarKvalif> getKvalifikacije() {
+        return kvalifikacije;
+    }
+
+    public void setKvalifikacije(List<StatisticarKvalif> kvalifikacije) {
+        this.kvalifikacije = kvalifikacije;
     }
 
     @Override
